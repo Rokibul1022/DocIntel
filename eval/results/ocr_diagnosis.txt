@@ -1,0 +1,16 @@
+OCR diagnosis, 2026-11-29: the five image files with errors, read with the current
+cleanup and again without the median filter. Columns: file, variant, invoice number line, affected table row.
+
+clean_002_scanned_pdf.pdf    current           | ce Number: CPW-2600039 | Laser toner cartridge iT 415.09 2,905.63
+clean_002_scanned_pdf.pdf    no median filter  | ce Number: CPW-2600039 | Laser toner cartridge 7 415.09 2,905.63
+clean_004_jpg_noisy.jpg      current           | ce Number: JSI-2600041 | Standing desk vA 821.37 5,749.59
+clean_004_jpg_noisy.jpg      no median filter  | ce Number: JSI-2600041 | Standing desk Us 821.37 5,749.59
+clean_025_jpg_rotated.jpg    current           | ce Number: OF1-2600062 | 
+clean_025_jpg_rotated.jpg    no median filter  | ce Number: OFI-2600062 | 
+clean_042_scanned_pdf.pdf    current           | ce Number: OF1-2600079 | Annual support licence t 376.51 2,635.57
+clean_042_scanned_pdf.pdf    no median filter  | ce Number: OF1-2600079 | Annual support licence 7 376.51 2,635.57
+defect_02_wrong_subtotal.pdf current           | e Number: OF I-2600029 | Cloud backup subscription te 861.40 4,307.00
+defect_02_wrong_subtotal.pdf no median filter  | e Number: OF I-2600029 | Cloud backup subscription 5 861.40 4,307.00
+
+OCR page confidence of the three pages with a wrong invoice number, from the evaluation database
+before it was reset: defect_02_wrong_subtotal.pdf 92.8, clean_025_jpg_rotated.jpg 94.1, clean_042_scanned_pdf.pdf 94.0.

@@ -1,0 +1,90 @@
+[
+ {
+  "file": "batch_01_pdf.pdf",
+  "status": "done",
+  "invoices": 4,
+  "total_s": 4.07,
+  "queue_s": 0.19,
+  "ingest_s": 0.04,
+  "extract_s": 3.37,
+  "validate_s": 0.06,
+  "index_s": 0.25
+ },
+ {
+  "file": "clean_004_jpg_noisy.jpg",
+  "status": "done",
+  "invoices": 1,
+  "total_s": 2.89,
+  "queue_s": 0.01,
+  "ingest_s": 1.1,
+  "extract_s": 1.64,
+  "validate_s": 0.02,
+  "index_s": 0.03
+ },
+ {
+  "file": "clean_002_scanned_pdf.pdf",
+  "status": "done",
+  "invoices": 1,
+  "total_s": 4.87,
+  "queue_s": 0.01,
+  "ingest_s": 2.21,
+  "extract_s": 2.44,
+  "validate_s": 0.01,
+  "index_s": 0.09
+ },
+ {
+  "file": "clean_001_pdf.pdf",
+  "status": "done",
+  "invoices": 1,
+  "total_s": 3.71,
+  "queue_s": 0.01,
+  "ingest_s": 0.01,
+  "extract_s": 3.48,
+  "validate_s": 0.01,
+  "index_s": 0.03
+ },
+ {
+  "file": "clean_007_tiff.tiff",
+  "status": "done",
+  "invoices": 1,
+  "total_s": 3.76,
+  "queue_s": 0.01,
+  "ingest_s": 0.5,
+  "extract_s": 3.02,
+  "validate_s": 0.01,
+  "index_s": 0.05
+ },
+ {
+  "file": "batch_03_pdf.pdf",
+  "status": "done",
+  "invoices": 6,
+  "total_s": 8.86,
+  "queue_s": 0.01,
+  "ingest_s": 0.02,
+  "extract_s": 8.51,
+  "validate_s": 0.07,
+  "index_s": 0.12
+ },
+ {
+  "file": "clean_006_png_lowres.png",
+  "status": "done",
+  "invoices": 1,
+  "total_s": 2.99,
+  "queue_s": 0.01,
+  "ingest_s": 0.65,
+  "extract_s": 2.14,
+  "validate_s": 0.02,
+  "index_s": 0.04
+ },
+ {
+  "file": "clean_008_xlsx.xlsx",
+  "status": "done",
+  "invoices": 1,
+  "total_s": 0.29,
+  "queue_s": 0.01,
+  "ingest_s": 0.02,
+  "extract_s": 0.02,
+  "validate_s": 0.01,
+  "index_s": 0.05
+ }
+]

@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+/*
+  Colors: status colors are fixed (good, warning, critical, processing) and always paired with
+  an icon and a label. File-type colors (violet, orange, teal) were checked for colorblind
+  separation and are always labelled.
+*/
+@theme {
+  --color-brand-50: #f3f0ff;
+  --color-brand-100: #e8e2ff;
+  --color-brand-200: #d4c9ff;
+  --color-brand-500: #6a4ce2;
+  --color-brand-600: #5b3fd1;
+  --color-brand-700: #4a31b0;
+  --color-sky-600: #1b64be;
+
+  --color-good: #0aac23;
+  --color-good-soft: #e8f7ea;
+  --color-warn: #fbb315;
+  --color-warn-soft: #fff4dc;
+  --color-bad: #dc3c3d;
+  --color-bad-soft: #fcebeb;
+  --color-busy: #257de0;
+  --color-busy-soft: #e6f1fd;
+
+  --color-pdf: #6a4ce2;
+  --color-image: #f47230;
+  --color-sheet: #00b894;
+
+  --animate-rise: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-float: float 5s ease-in-out infinite;
+  --animate-drift: drift 22s ease-in-out infinite alternate;
+  --animate-shimmer: shimmer 1.6s linear infinite;
+  --animate-flow: flow 1.2s linear infinite;
+  --animate-pop: pop 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  --animate-draw: draw 0.7s 0.15s ease-out both;
+  --animate-grow: grow 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes float {
+    50% {
+      transform: translateY(-6px);
+    }
+  }
+  @keyframes drift {
+    from {
+      transform: translate(0, 0) scale(1);
+    }
+    to {
+      transform: translate(60px, 40px) scale(1.15);
+    }
+  }
+  @keyframes shimmer {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(100%);
+    }
+  }
+  @keyframes flow {
+    to {
+      background-position: 16px 0;
+    }
+  }
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes grow {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+}
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  background: #f8f7fc;
+  color: #1c1a27;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand-500);
+  outline-offset: 2px;
+}
+
+/* Rows and cards that appear one after another; set --i to the position. */
+.stagger {
+  animation: var(--animate-rise);
+  animation-delay: calc(min(var(--i, 0), 12) * 55ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

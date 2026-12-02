@@ -1,0 +1,513 @@
+{
+ "run": {
+  "started_at": "2026-12-02T14:20:27+00:00",
+  "finished_at": "2026-12-02T14:44:17+00:00",
+  "dataset_seed": 42,
+  "dataset_documents": 80,
+  "environment": {
+   "client_platform": "Windows-10-10.0.26300-SP0",
+   "pace_seconds_per_model_invoice": 20.0,
+   "documents_one_at_a_time": true
+  },
+  "model_usage": null
+ },
+ "documents": {
+  "submitted": 80,
+  "processed": 75,
+  "failed": 4,
+  "rejected_at_upload": 1,
+  "success_rate": 0.9375,
+  "failure_rate": 0.0625,
+  "failures_by_reason": {
+   "CORRUPT_FILE": 2,
+   "EMPTY_FILE": 1,
+   "PASSWORD_PROTECTED": 1,
+   "UNSUPPORTED_TYPE": 1
+  },
+  "readable_documents": 75,
+  "readable_documents_processed": 75,
+  "success_rate_on_readable": 1.0,
+  "outcome_as_expected": 80,
+  "outcome_as_expected_rate": 1.0
+ },
+ "invoices": {
+  "expected": 88,
+  "found": 88,
+  "missing": 0,
+  "extra": 0
+ },
+ "fields": {
+  "overall": {
+   "correct": 700,
+   "total": 704,
+   "accuracy": 0.9943
+  },
+  "processed_documents_only": {
+   "correct": 700,
+   "total": 704,
+   "accuracy": 0.9943
+  },
+  "by_field": {
+   "invoice_number": {
+    "correct": 85,
+    "total": 88,
+    "accuracy": 0.9659
+   },
+   "invoice_date": {
+    "correct": 88,
+    "total": 88,
+    "accuracy": 1.0
+   },
+   "supplier_name": {
+    "correct": 87,
+    "total": 88,
+    "accuracy": 0.9886
+   },
+   "customer_name": {
+    "correct": 88,
+    "total": 88,
+    "accuracy": 1.0
+   },
+   "subtotal": {
+    "correct": 88,
+    "total": 88,
+    "accuracy": 1.0
+   },
+   "tax": {
+    "correct": 88,
+    "total": 88,
+    "accuracy": 1.0
+   },
+   "total": {
+    "correct": 88,
+    "total": 88,
+    "accuracy": 1.0
+   },
+   "currency": {
+    "correct": 88,
+    "total": 88,
+    "accuracy": 1.0
+   }
+  },
+  "by_format": {
+   "csv": {
+    "correct": 104,
+    "total": 104,
+    "accuracy": 1.0
+   },
+   "jpg_noisy": {
+    "correct": 40,
+    "total": 40,
+    "accuracy": 1.0
+   },
+   "jpg_rotated": {
+    "correct": 39,
+    "total": 40,
+    "accuracy": 0.975
+   },
+   "pdf": {
+    "correct": 231,
+    "total": 232,
+    "accuracy": 0.9957
+   },
+   "png_clean": {
+    "correct": 64,
+    "total": 64,
+    "accuracy": 1.0
+   },
+   "png_lowres": {
+    "correct": 32,
+    "total": 32,
+    "accuracy": 1.0
+   },
+   "scanned_pdf": {
+    "correct": 54,
+    "total": 56,
+    "accuracy": 0.9643
+   },
+   "tiff": {
+    "correct": 32,
+    "total": 32,
+    "accuracy": 1.0
+   },
+   "xls": {
+    "correct": 32,
+    "total": 32,
+    "accuracy": 1.0
+   },
+   "xlsx": {
+    "correct": 72,
+    "total": 72,
+    "accuracy": 1.0
+   }
+  },
+  "by_method": {
+   "llm": {
+    "correct": 492,
+    "total": 496,
+    "accuracy": 0.9919
+   },
+   "rules": {
+    "correct": 208,
+    "total": 208,
+    "accuracy": 1.0
+   }
+  },
+  "values": {
+   "labelled": 700,
+   "correct": 696,
+   "left_empty": 1,
+   "wrong": 3
+  },
+  "nulls": {
+   "labelled": 4,
+   "kept_null": 4,
+   "invented": 0,
+   "null_correctness": 1.0,
+   "hallucination_rate": 0.0
+  },
+  "values_removed_by_evidence_check": 0
+ },
+ "line_items": {
+  "all_four_values": {
+   "tp": 518,
+   "fp": 5,
+   "fn": 5,
+   "precision": 0.9904,
+   "recall": 0.9904,
+   "f1": 0.9904
+  },
+  "amount_only": {
+   "tp": 523,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0
+  }
+ },
+ "validation": {
+  "by_rule": {
+   "R01": {
+    "tp": 4,
+    "fp": 1,
+    "fn": 0,
+    "precision": 0.8,
+    "recall": 1.0,
+    "f1": 0.8889
+   },
+   "R06": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "R07": {
+    "tp": 6,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "R10": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "R11": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "R12": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.5,
+    "f1": 0.6667
+   },
+   "R14": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "overall": {
+   "tp": 27,
+   "fp": 1,
+   "fn": 2,
+   "precision": 0.9643,
+   "recall": 0.931,
+   "f1": 0.9474
+  },
+  "documents_with_other_flags": {},
+  "done_with_errors": {
+   "documents": 4,
+   "done_documents": 56,
+   "files": [
+    "clean_002_scanned_pdf.pdf",
+    "clean_004_jpg_noisy.jpg",
+    "clean_025_jpg_rotated.jpg",
+    "clean_042_scanned_pdf.pdf"
+   ]
+  },
+  "review_decision": {
+   "should_review_and_did": 18,
+   "should_review_but_done": 0,
+   "should_be_done_and_was": 56,
+   "should_be_done_but_review": 1
+  }
+ },
+ "timing": {
+  "processing_by_format": {
+   "csv": {
+    "documents": 8,
+    "mean_s": 0.121,
+    "p50_s": 0.112,
+    "p95_s": 0.194,
+    "max_s": 0.209
+   },
+   "jpg_noisy": {
+    "documents": 5,
+    "mean_s": 3.113,
+    "p50_s": 3.306,
+    "p95_s": 3.605,
+    "max_s": 3.632
+   },
+   "jpg_rotated": {
+    "documents": 5,
+    "mean_s": 2.697,
+    "p50_s": 2.587,
+    "p95_s": 3.412,
+    "max_s": 3.538
+   },
+   "pdf": {
+    "documents": 21,
+    "mean_s": 2.059,
+    "p50_s": 1.91,
+    "p95_s": 3.929,
+    "max_s": 3.971
+   },
+   "png_clean": {
+    "documents": 8,
+    "mean_s": 3.316,
+    "p50_s": 3.453,
+    "p95_s": 4.127,
+    "max_s": 4.339
+   },
+   "png_lowres": {
+    "documents": 4,
+    "mean_s": 3.1,
+    "p50_s": 3.429,
+    "p95_s": 3.578,
+    "max_s": 3.578
+   },
+   "scanned_pdf": {
+    "documents": 7,
+    "mean_s": 4.527,
+    "p50_s": 3.746,
+    "p95_s": 6.242,
+    "max_s": 6.575
+   },
+   "tiff": {
+    "documents": 4,
+    "mean_s": 2.787,
+    "p50_s": 2.886,
+    "p95_s": 3.402,
+    "max_s": 3.435
+   },
+   "xls": {
+    "documents": 4,
+    "mean_s": 0.099,
+    "p50_s": 0.072,
+    "p95_s": 0.186,
+    "max_s": 0.205
+   },
+   "xlsx": {
+    "documents": 9,
+    "mean_s": 0.098,
+    "p50_s": 0.092,
+    "p95_s": 0.137,
+    "max_s": 0.138
+   }
+  },
+  "end_to_end_by_format": {
+   "csv": {
+    "documents": 8,
+    "mean_s": 0.553,
+    "p50_s": 0.554,
+    "p95_s": 0.572,
+    "max_s": 0.578
+   },
+   "jpg_noisy": {
+    "documents": 5,
+    "mean_s": 3.537,
+    "p50_s": 3.64,
+    "p95_s": 4.031,
+    "max_s": 4.125
+   },
+   "jpg_rotated": {
+    "documents": 5,
+    "mean_s": 3.025,
+    "p50_s": 3.094,
+    "p95_s": 3.584,
+    "max_s": 3.703
+   },
+   "pdf": {
+    "documents": 21,
+    "mean_s": 2.382,
+    "p50_s": 2.11,
+    "p95_s": 4.156,
+    "max_s": 4.172
+   },
+   "png_clean": {
+    "documents": 8,
+    "mean_s": 3.641,
+    "p50_s": 3.625,
+    "p95_s": 4.491,
+    "max_s": 4.672
+   },
+   "png_lowres": {
+    "documents": 4,
+    "mean_s": 3.496,
+    "p50_s": 3.867,
+    "p95_s": 4.135,
+    "max_s": 4.14
+   },
+   "scanned_pdf": {
+    "documents": 7,
+    "mean_s": 4.886,
+    "p50_s": 4.156,
+    "p95_s": 6.469,
+    "max_s": 6.797
+   },
+   "tiff": {
+    "documents": 4,
+    "mean_s": 3.121,
+    "p50_s": 3.375,
+    "p95_s": 3.635,
+    "max_s": 3.64
+   },
+   "xls": {
+    "documents": 4,
+    "mean_s": 0.535,
+    "p50_s": 0.531,
+    "p95_s": 0.545,
+    "max_s": 0.547
+   },
+   "xlsx": {
+    "documents": 9,
+    "mean_s": 0.557,
+    "p50_s": 0.562,
+    "p95_s": 0.572,
+    "max_s": 0.578
+   }
+  },
+  "processing_all": {
+   "documents": 75,
+   "mean_s": 2.084,
+   "p50_s": 2.112,
+   "p95_s": 4.081,
+   "max_s": 6.575
+  },
+  "end_to_end_all": {
+   "documents": 75,
+   "mean_s": 2.456,
+   "p50_s": 2.609,
+   "p95_s": 4.322,
+   "max_s": 6.797
+  }
+ },
+ "invoices_by_model": {
+  "openai/gpt-oss-120b": 61,
+  "openai/gpt-oss-20b": 1,
+  "rules": 26
+ },
+ "mismatches": [
+  {
+   "file": "near_duplicate_2_original.pdf",
+   "kind": "rule R12",
+   "expected": "raised",
+   "actual": "not raised"
+  },
+  {
+   "file": "near_duplicate_2_renumbered.pdf",
+   "kind": "supplier_name",
+   "expected": "Padma Logistics Ltd",
+   "actual": null
+  },
+  {
+   "file": "near_duplicate_2_renumbered.pdf",
+   "kind": "rule R01",
+   "expected": "not raised",
+   "actual": "raised"
+  },
+  {
+   "file": "near_duplicate_2_renumbered.pdf",
+   "kind": "rule R12",
+   "expected": "raised",
+   "actual": "not raised"
+  },
+  {
+   "file": "defect_02_wrong_subtotal.pdf",
+   "kind": "invoice_number",
+   "expected": "OFI-2600029",
+   "actual": "OF I-2600029"
+  },
+  {
+   "file": "defect_02_wrong_subtotal.pdf",
+   "kind": "line item",
+   "expected": "Cloud backup subscription / 5 / 861.40 / 4307.00",
+   "actual": "Cloud backup subscription te / empty / 861.4000 / 4307.00"
+  },
+  {
+   "file": "clean_002_scanned_pdf.pdf",
+   "kind": "line item",
+   "expected": "Laser toner cartridge / 7 / 415.09 / 2905.63",
+   "actual": "Laser toner cartridge iT / empty / 415.0900 / 2905.63"
+  },
+  {
+   "file": "clean_004_jpg_noisy.jpg",
+   "kind": "line item",
+   "expected": "Standing desk / 7 / 821.37 / 5749.59",
+   "actual": "Standing desk vA / empty / 821.3700 / 5749.59"
+  },
+  {
+   "file": "clean_025_jpg_rotated.jpg",
+   "kind": "invoice_number",
+   "expected": "OFI-2600062",
+   "actual": "OF1-2600062"
+  },
+  {
+   "file": "clean_042_scanned_pdf.pdf",
+   "kind": "invoice_number",
+   "expected": "OFI-2600079",
+   "actual": "OF1-2600079"
+  },
+  {
+   "file": "clean_042_scanned_pdf.pdf",
+   "kind": "line item",
+   "expected": "Annual support licence / 7 / 376.51 / 2635.57",
+   "actual": "Annual support licence t / empty / 376.5100 / 2635.57"
+  },
+  {
+   "file": "clean_042_scanned_pdf.pdf",
+   "kind": "line item",
+   "expected": "Annual support licence / 2 / 860.98 / 1721.96",
+   "actual": "Annual support licence 2 / 2.0000 / 860.9800 / 1721.96"
+  }
+ ]
+}

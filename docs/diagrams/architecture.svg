@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 780" width="880" height="780" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">DocIntel system architecture</title>
+  <desc id="d">A browser talks to a Next.js server, which calls a FastAPI service. FastAPI stores uploaded files, writes to PostgreSQL and enqueues tasks in Redis. A Celery worker consumes the tasks, runs ingest, extract, validate, index and cross-verify, and calls the Groq API with extracted text only.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#222"/>
+    </marker>
+    <style>
+      .box   { fill: #fff; stroke: #222; stroke-width: 1.2; }
+      .soft  { fill: #f4f4f4; stroke: #999; stroke-width: 1; }
+      .zone  { fill: none; stroke: #999; stroke-width: 1; stroke-dasharray: 5 5; }
+      .line  { fill: none; stroke: #222; stroke-width: 1.2; marker-end: url(#a); }
+      .both  { fill: none; stroke: #222; stroke-width: 1.2; marker-start: url(#a); marker-end: url(#a); }
+      .h     { font-size: 15px; font-weight: 600; fill: #111; }
+      .s     { font-size: 12px; fill: #555; }
+      .c     { font-size: 13px; font-weight: 600; fill: #111; }
+      .cs    { font-size: 10px; fill: #555; }
+      .l     { font-size: 11px; fill: #555; }
+    </style>
+  </defs>
+
+  <rect width="880" height="780" fill="#fff"/>
+
+  <rect class="zone" x="195" y="24" width="665" height="640" rx="6"/>
+  <text class="l" x="210" y="44">Docker Compose network</text>
+
+  <!-- browser -->
+  <rect class="box" x="20" y="70" width="130" height="70" rx="4"/>
+  <text class="h" x="85" y="101" text-anchor="middle">Browser</text>
+  <text class="s" x="85" y="121" text-anchor="middle">no secrets</text>
+
+  <!-- web -->
+  <rect class="box" x="230" y="70" width="180" height="70" rx="4"/>
+  <text class="h" x="320" y="101" text-anchor="middle">web · Next.js</text>
+  <text class="s" x="320" y="121" text-anchor="middle">server-side API proxy</text>
+
+  <!-- api -->
+  <rect class="box" x="540" y="70" width="250" height="70" rx="4"/>
+  <text class="h" x="665" y="101" text-anchor="middle">api · FastAPI</text>
+  <text class="s" x="665" y="121" text-anchor="middle">auth · limits · upload checks · search</text>
+
+  <!-- redis -->
+  <rect class="box" x="540" y="215" width="250" height="65" rx="4"/>
+  <text class="h" x="665" y="243" text-anchor="middle">redis</text>
+  <text class="s" x="665" y="263" text-anchor="middle">queue · LLM cache · rate limits</text>
+
+  <!-- worker -->
+  <rect class="box" x="230" y="340" width="560" height="160" rx="4"/>
+  <text class="h" x="245" y="365">worker · Celery</text>
+  <text class="s" x="775" y="365" text-anchor="end">retries · time limits · history per stage</text>
+
+  <g>
+    <rect class="soft" x="240" y="385" width="92" height="90" rx="3"/>
+    <text class="c"  x="286" y="408" text-anchor="middle">Ingest</text>
+    <text class="cs" x="286" y="429" text-anchor="middle">PyMuPDF</text>
+    <text class="cs" x="286" y="444" text-anchor="middle">Tesseract</text>
+    <text class="cs" x="286" y="459" text-anchor="middle">pandas</text>
+
+    <rect class="soft" x="352" y="385" width="92" height="90" rx="3"/>
+    <text class="c"  x="398" y="408" text-anchor="middle">Extract</text>
+    <text class="cs" x="398" y="429" text-anchor="middle">LLM JSON</text>
+    <text class="cs" x="398" y="444" text-anchor="middle">schema check</text>
+    <text class="cs" x="398" y="459" text-anchor="middle">evidence check</text>
+
+    <rect class="soft" x="464" y="385" width="92" height="90" rx="3"/>
+    <text class="c"  x="510" y="408" text-anchor="middle">Validate</text>
+    <text class="cs" x="510" y="429" text-anchor="middle">rules R01–R13</text>
+    <text class="cs" x="510" y="444" text-anchor="middle">duplicates</text>
+
+    <rect class="soft" x="576" y="385" width="92" height="90" rx="3"/>
+    <text class="c"  x="622" y="408" text-anchor="middle">Cross-check</text>
+    <text class="cs" x="622" y="429" text-anchor="middle">PDF ↔ PDF</text>
+    <text class="cs" x="622" y="444" text-anchor="middle">PDF ↔ Excel</text>
+    <text class="cs" x="622" y="459" text-anchor="middle">rule R14</text>
+
+    <rect class="soft" x="688" y="385" width="92" height="90" rx="3"/>
+    <text class="c"  x="734" y="408" text-anchor="middle">Index</text>
+    <text class="cs" x="734" y="429" text-anchor="middle">MiniLM</text>
+    <text class="cs" x="734" y="444" text-anchor="middle">embeddings</text>
+    <text class="cs" x="734" y="459" text-anchor="middle">pgvector</text>
+
+    <path class="line" d="M332 430 H351"/>
+    <path class="line" d="M444 430 H463"/>
+    <path class="line" d="M556 430 H575"/>
+    <path class="line" d="M668 430 H687"/>
+  </g>
+
+  <!-- file storage -->
+  <rect class="box" x="230" y="565" width="240" height="70" rx="4"/>
+  <text class="h" x="350" y="596" text-anchor="middle">uploads volume</text>
+  <text class="s" x="350" y="616" text-anchor="middle">random names · outside web root</text>
+
+  <!-- postgres -->
+  <rect class="box" x="550" y="565" width="240" height="70" rx="4"/>
+  <text class="h" x="670" y="596" text-anchor="middle">postgres 16 + pgvector</text>
+  <text class="s" x="670" y="616" text-anchor="middle">records · full text · vectors</text>
+
+  <!-- external -->
+  <rect class="box" x="400" y="700" width="220" height="62" rx="4" stroke-dasharray="4 3"/>
+  <text class="h" x="510" y="727" text-anchor="middle">Groq API (external)</text>
+  <text class="s" x="510" y="747" text-anchor="middle">gpt-oss-120b · fallback 20b</text>
+
+  <!-- connections -->
+  <path class="both" d="M150 105 H230"/>
+  <text class="l" x="172" y="96" text-anchor="middle">HTTP</text>
+
+  <path class="both" d="M410 105 H540"/>
+  <text class="l" x="475" y="96" text-anchor="middle">REST + API key</text>
+
+  <path class="line" d="M665 140 V215"/>
+  <text class="l" x="675" y="182">enqueue document id</text>
+
+  <path class="line" d="M665 280 V340"/>
+  <text class="l" x="675" y="315">consume</text>
+
+  <path class="line" d="M560 140 V180 H212 V600 H230"/>
+  <text class="l" x="225" y="173">store and serve files</text>
+
+  <path class="line" d="M350 565 V500"/>
+  <text class="l" x="360" y="537">read file</text>
+
+  <path class="both" d="M670 500 V565"/>
+  <text class="l" x="680" y="537">pages, results, history</text>
+
+  <path class="both" d="M790 105 H830 V600 H790"/>
+  <text class="l" x="842" y="355" text-anchor="middle" transform="rotate(-90 842 355)">read and write</text>
+
+  <path class="both" d="M510 500 V700"/>
+  <text class="l" x="520" y="683">extracted text out, JSON back</text>
+</svg>

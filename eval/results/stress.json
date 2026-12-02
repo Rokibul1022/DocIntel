@@ -1,0 +1,31 @@
+{
+ "pipeline": {
+  "pages": 1000,
+  "status": "done",
+  "invoices_stored": 769,
+  "model_requests_replaced": 1303,
+  "embedding_chunks": 1393,
+  "task_runs": 77,
+  "wall_s": 104.59,
+  "pages_per_s": 9.6,
+  "stage_s": {
+   "validate": 8.34,
+   "ingest": 5.82,
+   "extract": 30.49,
+   "index": 58.89
+  },
+  "peak_memory_mb": 1120
+ },
+ "ocr": {
+  "pages": 100,
+  "ocr_pages": 100,
+  "wall_s": 50.17,
+  "pages_per_s": 1.99,
+  "mean_confidence": 94.8,
+  "invoice_numbers_read_correctly": 70,
+  "invoice_numbers_in_pages": 73,
+  "peak_memory_mb": 703,
+  "cpu_count": 12
+ },
+ "measured_at": "2026-12-02T14:48:59+00:00"
+}

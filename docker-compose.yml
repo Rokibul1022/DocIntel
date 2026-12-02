@@ -1,0 +1,133 @@
+name: docintel
+
+x-backend: &backend
+  build:
+    context: .
+    dockerfile: backend/Dockerfile
+  image: docintel-backend
+  restart: unless-stopped
+
+x-env: &env
+  DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-docintel}:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@postgres:5432/${POSTGRES_DB:-docintel}
+  REDIS_URL: redis://redis:6379/0
+  UPLOAD_DIR: /srv/uploads
+  API_KEY: ${API_KEY:?set API_KEY in .env}
+  MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-50}
+  MAX_FILES_PER_REQUEST: ${MAX_FILES_PER_REQUEST:-20}
+  ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:3000}
+  OCR_LANGS: ${OCR_LANGS:-eng}
+  OCR_MIN_CONFIDENCE: ${OCR_MIN_CONFIDENCE:-60}
+  AMOUNT_TOLERANCE: ${AMOUNT_TOLERANCE:-0.01}
+  EMBEDDING_MODEL: ${EMBEDDING_MODEL:-sentence-transformers/all-MiniLM-L6-v2}
+  MAX_PDF_PAGES: ${MAX_PDF_PAGES:-2000}
+  MAX_SHEET_ROWS: ${MAX_SHEET_ROWS:-100000}
+  TASK_SOFT_TIME_LIMIT: ${TASK_SOFT_TIME_LIMIT:-3600}
+  TASK_TIME_LIMIT: ${TASK_TIME_LIMIT:-3900}
+  RATE_LIMIT_DEFAULT: ${RATE_LIMIT_DEFAULT:-600/minute}
+  RATE_LIMIT_UPLOAD: ${RATE_LIMIT_UPLOAD:-30/minute}
+  OCR_PARALLEL_PAGES: ${OCR_PARALLEL_PAGES:-4}
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-docintel}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-docintel}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  migrate:
+    <<: *backend
+    restart: "no"
+    command: ["alembic", "upgrade", "head"]
+    environment: *env
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  api:
+    <<: *backend
+    environment: *env
+    ports:
+      - "127.0.0.1:${API_PORT:-8000}:8000"
+      - "[::1]:${API_PORT:-8000}:8000"
+    volumes:
+      - uploads:/srv/uploads
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  worker:
+    <<: *backend
+    command: ["celery", "-A", "app.workers.celery_app", "worker", "--loglevel=INFO", "--concurrency=${WORKER_CONCURRENCY:-2}"]
+    environment:
+      <<: *env
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GROQ_MODEL: ${GROQ_MODEL:-openai/gpt-oss-120b}
+      LLM_FALLBACK_MODEL: ${LLM_FALLBACK_MODEL:-openai/gpt-oss-20b}
+      EXTRACTION_BATCH_SIZE: ${EXTRACTION_BATCH_SIZE:-10}
+      LLM_CONCURRENCY: ${LLM_CONCURRENCY:-3}
+    volumes:
+      - uploads:/srv/uploads
+    healthcheck:
+      test: ["CMD-SHELL", "celery -A app.workers.celery_app inspect ping -d celery@$$HOSTNAME --timeout 5"]
+      interval: 30s
+      timeout: 15s
+      retries: 5
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+
+  web:
+    build:
+      context: ./frontend
+    image: docintel-web
+    restart: unless-stopped
+    environment:
+      API_URL: http://api:8000
+      API_KEY: ${API_KEY:?set API_KEY in .env}
+      ALLOWED_HOSTS: ${ALLOWED_HOSTS:-localhost:3000,127.0.0.1:3000}
+    ports:
+      - "127.0.0.1:${WEB_PORT:-3000}:3000"
+      - "[::1]:${WEB_PORT:-3000}:3000"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "--header", "Host: localhost:3000", "http://127.0.0.1:3000/"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pgdata:
+  redisdata:
+  uploads:

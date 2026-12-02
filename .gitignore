@@ -1,0 +1,37 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# the assessment brief is not ours to publish
+docs/brief.pdf
+
+# python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+*.egg-info/
+
+# node
+node_modules/
+.next/
+frontend/out/
+frontend/next-env.d.ts
+*.tsbuildinfo
+
+# runtime data and generated artifacts
+uploads/
+eval/dataset/
+eval/results/*.tmp
+backend/tests/fixtures/generated/
+
+# editors and OS
+.vscode/
+.DS_Store
+Thumbs.db
+.claude/settings.local.json

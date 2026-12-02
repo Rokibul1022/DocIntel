@@ -1,0 +1,29 @@
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = [".venv", "frontend"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+# FastAPI declares dependencies as call expressions in argument defaults.
+ignore = ["B008", "RUF001"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app", "tests", "generate_dataset"]
+
+[tool.pytest.ini_options]
+testpaths = ["backend/tests", "eval/tests"]
+pythonpath = ["backend", "eval"]
+addopts = "--strict-markers"
+markers = ["live: calls the real LLM API (opt-in)"]
+
+# Editor type checkers: the application packages live under backend/.
+[tool.pyright]
+extraPaths = ["backend", "eval", "eval/tests"]
+
+[tool.pyrefly]
+search_path = ["backend", "eval", "eval/tests"]
+
+[tool.coverage.run]
+source = ["app"]
+omit = ["*/db/migrations/*"]

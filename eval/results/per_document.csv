@@ -1,0 +1,81 @@
+file,format,category,expected_outcome,outcome,status,error_code,invoices_expected,invoices_found,fields_correct,fields_total,lines_correct,lines_expected,lines_found,rules_expected,rules_found,processing_s,wall_s,models
+corrupt_empty.pdf,pdf,corrupt,failed,failed,failed,EMPTY_FILE,0,0,0,0,0,0,0,,,0.018,0.593,
+corrupt_truncated.pdf,pdf,corrupt,failed,failed,failed,CORRUPT_FILE,0,0,0,0,0,0,0,,,0.007,0.531,
+corrupt_garbage.xlsx,xlsx,corrupt,failed,failed,failed,CORRUPT_FILE,0,0,0,0,0,0,0,,,0.008,0.547,
+corrupt_protected.pdf,pdf,corrupt,failed,failed,failed,PASSWORD_PROTECTED,0,0,0,0,0,0,0,,,0.038,0.546,
+corrupt_wrong_extension.pdf,pdf,corrupt,rejected_at_upload,rejected_at_upload,rejected_at_upload,UNSUPPORTED_TYPE,0,0,0,0,0,0,0,,,,,
+duplicate_1_original.pdf,pdf,exact_duplicate,processed,processed,needs_review,,1,1,8,8,4,4,4,R10 R11,R10 R11,1.657,2.109,openai/gpt-oss-120b
+duplicate_1_copy.pdf,pdf,exact_duplicate,processed,processed,needs_review,,1,1,8,8,4,4,4,R10 R11,R10 R11,0.081,0.562,openai/gpt-oss-120b
+near_duplicate_1_original.pdf,pdf,near_duplicate,processed,processed,done,,1,1,8,8,6,6,6,R12,R12,1.779,2.063,openai/gpt-oss-120b
+near_duplicate_1_renumbered.pdf,pdf,near_duplicate,processed,processed,done,,1,1,8,8,6,6,6,R12,R12,1.664,2.11,openai/gpt-oss-120b
+duplicate_2_original.pdf,pdf,exact_duplicate,processed,processed,needs_review,,1,1,8,8,3,3,3,R10 R11,R10 R11,1.448,1.563,openai/gpt-oss-120b
+duplicate_2_copy.pdf,pdf,exact_duplicate,processed,processed,needs_review,,1,1,8,8,3,3,3,R10 R11,R10 R11,0.073,0.547,openai/gpt-oss-120b
+near_duplicate_2_original.pdf,pdf,near_duplicate,processed,processed,done,,1,1,8,8,5,5,5,R12,,1.997,2.094,openai/gpt-oss-120b
+near_duplicate_2_renumbered.pdf,pdf,near_duplicate,processed,processed,needs_review,,1,1,7,8,5,5,5,R12,R01,1.655,2.125,openai/gpt-oss-120b
+cross_1_invoice.pdf,pdf,cross_check,processed,processed,done,,1,1,8,8,4,4,4,,,2.112,2.563,openai/gpt-oss-120b
+cross_1_ledger.xlsx,xlsx,cross_check,processed,processed,done,,1,1,8,8,4,4,4,,,0.135,0.563,rules
+cross_2_invoice.pdf,pdf,cross_check,processed,processed,needs_review,,1,1,8,8,6,6,6,R14,R14,2.44,2.625,openai/gpt-oss-120b
+cross_2_ledger.csv,csv,cross_check,processed,processed,needs_review,,1,1,8,8,6,6,6,R14,R14,0.111,0.562,rules
+cross_3_invoice.pdf,pdf,cross_check,processed,processed,done,,1,1,8,8,4,4,4,,,1.91,2.093,openai/gpt-oss-120b
+cross_3_ledger.xlsx,xlsx,cross_check,processed,processed,done,,1,1,8,8,4,4,4,,,0.092,0.578,rules
+cross_4_invoice.pdf,pdf,cross_check,processed,processed,needs_review,,1,1,8,8,4,4,4,R14,R14,1.576,2.078,openai/gpt-oss-120b
+cross_4_ledger.csv,csv,cross_check,processed,processed,needs_review,,1,1,8,8,4,4,4,R14,R14,0.085,0.562,rules
+batch_01_pdf.pdf,pdf,multi_invoice,processed,processed,done,,4,4,32,32,30,30,30,,,3.929,4.156,openai/gpt-oss-120b
+batch_02_csv.csv,csv,multi_invoice,processed,processed,done,,4,4,32,32,13,13,13,,,0.167,0.578,rules
+batch_03_pdf.pdf,pdf,multi_invoice,processed,processed,done,,6,6,48,48,15,15,15,,,3.971,4.172,openai/gpt-oss-120b openai/gpt-oss-20b
+batch_04_csv.csv,csv,multi_invoice,processed,processed,done,,3,3,24,24,20,20,20,,,0.209,0.562,rules
+defect_01_wrong_total.pdf,pdf,defect,processed,processed,needs_review,,1,1,8,8,1,1,1,R07,R07,1.814,2.062,openai/gpt-oss-120b
+defect_02_wrong_subtotal.pdf,scanned_pdf,defect,processed,processed,needs_review,,1,1,7,8,7,8,8,R06 R07,R06 R07,3.669,4.156,openai/gpt-oss-120b
+defect_03_missing_invoice_number.png,png_clean,defect,processed,processed,needs_review,,1,1,8,8,12,12,12,R01,R01,3.386,3.641,openai/gpt-oss-120b
+defect_04_missing_date.xlsx,xlsx,defect,processed,processed,needs_review,,1,1,8,8,1,1,1,R01,R01,0.062,0.547,rules
+defect_05_wrong_total.pdf,scanned_pdf,defect,processed,processed,needs_review,,1,1,8,8,8,8,8,R07,R07,3.621,4.125,openai/gpt-oss-120b
+defect_06_wrong_subtotal.png,png_clean,defect,processed,processed,needs_review,,1,1,8,8,6,6,6,R06 R07,R06 R07,3.732,4.141,openai/gpt-oss-120b
+defect_07_missing_invoice_number.xlsx,xlsx,defect,processed,processed,needs_review,,1,1,8,8,2,2,2,R01,R01,0.064,0.562,rules
+defect_08_missing_date.pdf,pdf,defect,processed,processed,needs_review,,1,1,8,8,1,1,1,R01,R01,1.867,2.109,openai/gpt-oss-120b
+defect_09_wrong_total.png,png_clean,defect,processed,processed,needs_review,,1,1,8,8,5,5,5,R07,R07,2.41,2.641,openai/gpt-oss-120b
+defect_10_wrong_subtotal.xlsx,xlsx,defect,processed,processed,needs_review,,1,1,8,8,12,12,12,R06 R07,R06 R07,0.114,0.546,rules
+clean_001_pdf.pdf,pdf,clean,processed,processed,done,,1,1,8,8,4,4,4,,,2.935,3.094,openai/gpt-oss-120b
+clean_002_scanned_pdf.pdf,scanned_pdf,clean,processed,processed,done,,1,1,8,8,19,20,20,,,6.575,6.797,openai/gpt-oss-120b
+clean_003_png_clean.png,png_clean,clean,processed,processed,done,,1,1,8,8,5,5,5,,,4.339,4.672,openai/gpt-oss-120b
+clean_004_jpg_noisy.jpg,jpg_noisy,clean,processed,processed,done,,1,1,8,8,1,2,2,,,2.546,3.125,openai/gpt-oss-120b
+clean_005_jpg_rotated.jpg,jpg_rotated,clean,processed,processed,done,,1,1,8,8,12,12,12,,,3.538,3.703,openai/gpt-oss-120b
+clean_006_png_lowres.png,png_lowres,clean,processed,processed,done,,1,1,8,8,8,8,8,,,3.578,4.14,openai/gpt-oss-120b
+clean_007_tiff.tiff,tiff,clean,processed,processed,done,,1,1,8,8,6,6,6,,,2.56,3.141,openai/gpt-oss-120b
+clean_008_xlsx.xlsx,xlsx,clean,processed,processed,done,,1,1,8,8,6,6,6,,,0.138,0.547,rules
+clean_009_csv.csv,csv,clean,processed,processed,done,,1,1,8,8,4,4,4,,,0.125,0.547,rules
+clean_010_xls.xls,xls,clean,processed,processed,done,,1,1,8,8,4,4,4,,,0.081,0.547,rules
+clean_011_pdf.pdf,pdf,clean,processed,processed,done,,1,1,8,8,12,12,12,,,3.286,3.609,openai/gpt-oss-120b
+clean_012_scanned_pdf.pdf,scanned_pdf,clean,processed,processed,done,,1,1,8,8,12,12,12,,,5.465,5.703,openai/gpt-oss-120b
+clean_013_png_clean.png,png_clean,clean,processed,processed,done,,1,1,8,8,8,8,8,,,3.519,3.609,openai/gpt-oss-120b
+clean_014_jpg_noisy.jpg,jpg_noisy,clean,processed,processed,done,,1,1,8,8,8,8,8,,,3.306,3.64,openai/gpt-oss-120b
+clean_015_jpg_rotated.jpg,jpg_rotated,clean,processed,processed,done,,1,1,8,8,3,3,3,,,2.372,2.61,openai/gpt-oss-120b
+clean_016_png_lowres.png,png_lowres,clean,processed,processed,done,,1,1,8,8,15,15,15,,,3.281,3.625,openai/gpt-oss-120b
+clean_017_tiff.tiff,tiff,clean,processed,processed,done,,1,1,8,8,3,3,3,,,1.941,2.094,openai/gpt-oss-120b
+clean_018_xlsx.xlsx,xlsx,clean,processed,processed,done,,1,1,8,8,3,3,3,,,0.071,0.547,rules
+clean_019_csv.csv,csv,clean,processed,processed,done,,1,1,8,8,2,2,2,,,0.051,0.531,rules
+clean_020_xls.xls,xls,clean,processed,processed,done,,1,1,8,8,4,4,4,,,0.062,0.531,rules
+clean_021_pdf.pdf,pdf,clean,processed,processed,done,,1,1,8,8,3,3,3,,,2.108,2.594,openai/gpt-oss-120b
+clean_022_scanned_pdf.pdf,scanned_pdf,clean,processed,processed,done,,1,1,8,8,1,1,1,,,3.578,4.109,openai/gpt-oss-120b
+clean_023_png_clean.png,png_clean,clean,processed,processed,done,,1,1,8,8,12,12,12,,,3.685,4.156,openai/gpt-oss-120b
+clean_024_jpg_noisy.jpg,jpg_noisy,clean,processed,processed,done,,1,1,8,8,2,2,2,,,2.586,3.14,openai/gpt-oss-120b
+clean_025_jpg_rotated.jpg,jpg_rotated,clean,processed,processed,done,,1,1,7,8,5,5,5,,,2.587,3.109,openai/gpt-oss-120b
+clean_026_png_lowres.png,png_lowres,clean,processed,processed,done,,1,1,8,8,1,1,1,,,1.965,2.109,openai/gpt-oss-120b
+clean_027_tiff.tiff,tiff,clean,processed,processed,done,,1,1,8,8,12,12,12,,,3.435,3.64,openai/gpt-oss-120b
+clean_028_xlsx.xlsx,xlsx,clean,processed,processed,done,,1,1,8,8,3,3,3,,,0.079,0.563,rules
+clean_029_csv.csv,csv,clean,processed,processed,done,,1,1,8,8,8,8,8,,,0.104,0.531,rules
+clean_030_xls.xls,xls,clean,processed,processed,done,,1,1,8,8,1,1,1,,,0.047,0.531,rules
+clean_031_pdf.pdf,pdf,clean,processed,processed,done,,1,1,8,8,8,8,8,,,2.738,3.094,openai/gpt-oss-120b
+clean_032_scanned_pdf.pdf,scanned_pdf,clean,processed,processed,done,,1,1,8,8,2,2,2,,,3.746,4.141,openai/gpt-oss-120b
+clean_033_png_clean.png,png_clean,clean,processed,processed,done,,1,1,8,8,6,6,6,,,2.655,3.141,openai/gpt-oss-120b
+clean_034_jpg_noisy.jpg,jpg_noisy,clean,processed,processed,done,,1,1,8,8,12,12,12,,,3.632,4.125,openai/gpt-oss-120b
+clean_035_jpg_rotated.jpg,jpg_rotated,clean,processed,processed,done,,1,1,8,8,2,2,2,,,2.079,2.609,openai/gpt-oss-120b
+clean_036_png_lowres.png,png_lowres,clean,processed,processed,done,,1,1,8,8,8,8,8,,,3.577,4.109,openai/gpt-oss-120b
+clean_037_tiff.tiff,tiff,clean,processed,processed,done,,1,1,8,8,17,17,17,,,3.212,3.609,openai/gpt-oss-120b
+clean_038_xlsx.xlsx,xlsx,clean,processed,processed,done,,1,1,8,8,12,12,12,,,0.123,0.563,rules
+clean_039_csv.csv,csv,clean,processed,processed,done,,1,1,8,8,8,8,8,,,0.113,0.547,rules
+clean_040_xls.xls,xls,clean,processed,processed,done,,1,1,8,8,21,21,21,,,0.205,0.531,rules
+clean_041_pdf.pdf,pdf,clean,processed,processed,done,,1,1,8,8,3,3,3,,,2.191,2.61,openai/gpt-oss-120b
+clean_042_scanned_pdf.pdf,scanned_pdf,clean,processed,processed,done,,1,1,7,8,15,17,17,,,5.038,5.172,openai/gpt-oss-120b
+clean_043_png_clean.png,png_clean,clean,processed,processed,done,,1,1,8,8,5,5,5,,,2.8,3.125,openai/gpt-oss-120b
+clean_044_jpg_noisy.jpg,jpg_noisy,clean,processed,processed,done,,1,1,8,8,1,1,1,,,3.496,3.656,openai/gpt-oss-120b
+clean_045_jpg_rotated.jpg,jpg_rotated,clean,processed,processed,done,,1,1,8,8,6,6,6,,,2.907,3.094,openai/gpt-oss-120b
